@@ -240,6 +240,6 @@ Siap uji, belum dirilis untuk produksi.
 Program Studi Informatika, Universitas Bengkulu
 GitHub: [@SxCentauri](https://github.com/SxCentauri)
 
-Hak cipta dilindungi. Seluruh hak dimiliki pengembang.
+Hak cipta dilindungi. SIPUTRI dimiliki oleh Elin Tiani dan dikembangkan oleh Akhmat Qavidhufahmi.
 
 Huruf Bricolage Grotesque dan Figtree dipakai dengan SIL Open Font License 1.1; salinan lisensinya ada di `app/assets/fonts/` dan `web-admin/fonts/`. Paket pihak ketiga mengikuti lisensinya masing-masing.
