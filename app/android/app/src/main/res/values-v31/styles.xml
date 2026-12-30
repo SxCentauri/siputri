@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12 ke atas mengabaikan windowBackground pada layar pembuka
+         dan memakai Splash Screen API sistem: ikon peluncur (ikon adaptif
+         SIPUTRI) di tengah latar di bawah ini. Tanpa package
+         tambahan. Aplikasi hanya punya tampilan terang, jadi mode gelap
+         memakai latar yang sama (lihat values-night-v31). -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowSplashScreenBackground">@color/latar_pembuka</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+</resources>

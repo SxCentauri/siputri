@@ -1,0 +1,68 @@
+# Rahasia. Hanya contoh tanpa nilai asli (.env.example) yang boleh masuk Git.
+.env
+.env.*
+!.env.example
+
+# Hasil build
+build/
+dist/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Go
+*.exe
+*.exe~
+*.test
+*.out
+backend/bin/
+backend/api
+backend/buat-admin
+backend/atur-sandi
+
+# Flutter dan Dart (aturan rinci ada di app/.gitignore)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+coverage/
+
+# Android: lokasi SDK lokal dan kunci tanda tangan
+local.properties
+.gradle/
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+
+# Node
+node_modules/
+
+# Cadangan dan dump database (migrasi di backend/migrations tetap disimpan)
+*.dump
+*.backup
+*.bak
+dump*.sql
+*-dump.sql
+*_dump.sql
+backup*.sql
+*.sqlite
+*.sqlite-*
+
+# Editor dan sistem operasi
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log
+logs/
+*.log

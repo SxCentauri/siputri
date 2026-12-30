@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon notifikasi hanya dipanggil lewat nama dari Dart, sehingga R8 di
+     build rilis mengira tidak terpakai dan bisa membuangnya. Berkas ini
+     mencegahnya (anjuran README flutter_local_notifications).
+     ic_stat_siputri adalah ikon yang dipakai; ic_notifikasi (ikon kapsul)
+     disimpan sebagai cadangan. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_siputri,@drawable/ic_notifikasi" />

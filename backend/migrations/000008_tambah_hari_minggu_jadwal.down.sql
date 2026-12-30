@@ -1,0 +1,1 @@
+ALTER TABLE IF EXISTS jadwal DROP COLUMN IF EXISTS hari_minggu;

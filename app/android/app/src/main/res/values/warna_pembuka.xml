@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Latar layar pembuka bawaan Android, sama dengan warna dasar
+         aplikasi (WarnaSiputri.dasar). -->
+    <color name="latar_pembuka">#FFF7F6</color>
+</resources>

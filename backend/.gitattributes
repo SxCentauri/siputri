@@ -1,0 +1,10 @@
+# Aturan akhir baris khusus backend (berlaku hanya di folder ini).
+#
+# gofmt selalu menulis akhir baris LF. Bila Git mengubahnya menjadi CRLF saat
+# checkout di Windows (core.autocrlf=true), `gofmt -l .` akan mendaftar semua
+# berkas Go seolah belum rapi. Berkas SQL migrasi ikut LF agar sama di
+# Windows dan di server Linux. Berkas lain di proyek tidak diatur di sini.
+*.go   text eol=lf
+go.mod text eol=lf
+go.sum text eol=lf
+*.sql  text eol=lf

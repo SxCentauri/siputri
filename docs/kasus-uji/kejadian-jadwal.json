@@ -1,0 +1,442 @@
+{
+  "keterangan": "Kasus uji bersama untuk aturan kejadian jadwal (mingguan di hari biasa, harian selama hari haid yang dihitung). Dipakai tes Go (backend/internal/service/kejadian_bersama_test.go) dan tes Dart (app/test/core/kejadian_bersama_test.dart). Mengubah aturan berarti mengubah berkas ini dulu, lalu kedua kode. Setiap kejadian ditulis 'tanggal jam jadwal_id jenis status'. Jadwal j1 dasar: jam 07:00, WIB, hari_minggu 3 (Rabu). Rabu Desember 2026: 2, 9, 16, 23. sekarang ditulis dengan zona; dibuat_pada periode dalam UTC seperti dikirim HP.",
+  "kasus": [
+    {
+      "nama": "tidak haid: hanya hari Rabu, log di hari lain diabaikan",
+      "sekarang": "2026-12-16T12:00:00+07:00",
+      "dari": "2026-12-01",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [],
+      "log": [
+        {"jadwal_id": "j1", "tanggal": "2026-12-09", "status": "diminum"},
+        {"jadwal_id": "j1", "tanggal": "2026-12-05", "status": "diminum"}
+      ],
+      "kejadian": [
+        "2026-12-02 07:00 j1 mingguan terlewat",
+        "2026-12-09 07:00 j1 mingguan diminum",
+        "2026-12-16 07:00 j1 mingguan terlewat"
+      ]
+    },
+    {
+      "nama": "tidak haid: tepat di batas toleransi masih belum",
+      "sekarang": "2026-12-16T10:00:00+07:00",
+      "dari": "2026-12-16",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [],
+      "log": [],
+      "kejadian": [
+        "2026-12-16 07:00 j1 mingguan belum"
+      ]
+    },
+    {
+      "nama": "tidak haid: satu menit setelah batas terlewat",
+      "sekarang": "2026-12-16T10:01:00+07:00",
+      "dari": "2026-12-16",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [],
+      "log": [],
+      "kejadian": [
+        "2026-12-16 07:00 j1 mingguan terlewat"
+      ]
+    },
+    {
+      "nama": "jadwal lama tanpa hari_minggu dan tidak haid: tidak ada kejadian",
+      "sekarang": "2026-12-16T12:00:00+07:00",
+      "dari": "2026-12-01",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": null, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [],
+      "log": [
+        {"jadwal_id": "j1", "tanggal": "2026-12-03", "status": "diminum"}
+      ],
+      "kejadian": []
+    },
+    {
+      "nama": "haid mulai dan dicatat hari ini: satu kejadian harian menggantikan mingguan",
+      "sekarang": "2026-12-16T09:00:00+07:00",
+      "dari": "2026-12-01",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-16", "selesai": null, "dibuat_pada": "2026-12-16T01:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-02 07:00 j1 mingguan terlewat",
+        "2026-12-09 07:00 j1 mingguan terlewat",
+        "2026-12-16 07:00 j1 harian belum"
+      ]
+    },
+    {
+      "nama": "periode terbuka: setiap hari haid satu kejadian harian",
+      "sekarang": "2026-12-16T12:00:00+07:00",
+      "dari": "2026-12-01",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-14", "selesai": null, "dibuat_pada": "2026-12-14T01:00:00Z", "dihapus": false}
+      ],
+      "log": [
+        {"jadwal_id": "j1", "tanggal": "2026-12-14", "status": "diminum"},
+        {"jadwal_id": "j1", "tanggal": "2026-12-15", "status": "dilewati"}
+      ],
+      "kejadian": [
+        "2026-12-02 07:00 j1 mingguan terlewat",
+        "2026-12-09 07:00 j1 mingguan terlewat",
+        "2026-12-14 07:00 j1 harian diminum",
+        "2026-12-15 07:00 j1 harian dilewati",
+        "2026-12-16 07:00 j1 harian terlewat"
+      ]
+    },
+    {
+      "nama": "periode terbuka bertambah satu kejadian pada hari berikutnya",
+      "sekarang": "2026-12-17T06:00:00+07:00",
+      "dari": "2026-12-14",
+      "sampai": "2026-12-17",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-14", "selesai": null, "dibuat_pada": "2026-12-14T01:00:00Z", "dihapus": false}
+      ],
+      "log": [
+        {"jadwal_id": "j1", "tanggal": "2026-12-14", "status": "diminum"},
+        {"jadwal_id": "j1", "tanggal": "2026-12-15", "status": "dilewati"}
+      ],
+      "kejadian": [
+        "2026-12-14 07:00 j1 harian diminum",
+        "2026-12-15 07:00 j1 harian dilewati",
+        "2026-12-16 07:00 j1 harian terlewat",
+        "2026-12-17 07:00 j1 harian belum"
+      ]
+    },
+    {
+      "nama": "haid dicatat mundur: hari sebelum pencatatan tidak harian, Rabu sebelumnya tetap mingguan",
+      "sekarang": "2026-12-11T08:00:00+07:00",
+      "dari": "2026-12-01",
+      "sampai": "2026-12-11",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-07", "selesai": null, "dibuat_pada": "2026-12-10T02:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-02 07:00 j1 mingguan terlewat",
+        "2026-12-09 07:00 j1 mingguan terlewat",
+        "2026-12-10 07:00 j1 harian terlewat",
+        "2026-12-11 07:00 j1 harian belum"
+      ]
+    },
+    {
+      "nama": "periode ditutup hari ini: hari selesai ikut dihitung",
+      "sekarang": "2026-12-16T12:00:00+07:00",
+      "dari": "2026-12-14",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-14", "selesai": "2026-12-16", "dibuat_pada": "2026-12-14T01:00:00Z", "dihapus": false}
+      ],
+      "log": [
+        {"jadwal_id": "j1", "tanggal": "2026-12-16", "status": "diminum"}
+      ],
+      "kejadian": [
+        "2026-12-14 07:00 j1 harian terlewat",
+        "2026-12-15 07:00 j1 harian terlewat",
+        "2026-12-16 07:00 j1 harian diminum"
+      ]
+    },
+    {
+      "nama": "setelah haid selesai kembali mingguan pada hari yang sama",
+      "sekarang": "2026-12-24T12:00:00+07:00",
+      "dari": "2026-12-14",
+      "sampai": "2026-12-24",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-14", "selesai": "2026-12-16", "dibuat_pada": "2026-12-14T01:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-14 07:00 j1 harian terlewat",
+        "2026-12-15 07:00 j1 harian terlewat",
+        "2026-12-16 07:00 j1 harian terlewat",
+        "2026-12-23 07:00 j1 mingguan terlewat"
+      ]
+    },
+    {
+      "nama": "periode melewati hari Rabu: tidak terhitung ganda",
+      "sekarang": "2026-12-18T12:00:00+07:00",
+      "dari": "2026-12-15",
+      "sampai": "2026-12-18",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-15", "selesai": "2026-12-17", "dibuat_pada": "2026-12-15T01:00:00Z", "dihapus": false}
+      ],
+      "log": [
+        {"jadwal_id": "j1", "tanggal": "2026-12-16", "status": "diminum"}
+      ],
+      "kejadian": [
+        "2026-12-15 07:00 j1 harian terlewat",
+        "2026-12-16 07:00 j1 harian diminum",
+        "2026-12-17 07:00 j1 harian terlewat"
+      ]
+    },
+    {
+      "nama": "haid hari ke-11 tetap dihitung",
+      "sekarang": "2026-12-17T12:00:00+07:00",
+      "dari": "2026-11-26",
+      "sampai": "2026-11-26",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-11-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-11-16", "selesai": "2026-12-16", "dibuat_pada": "2026-11-16T01:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-11-26 07:00 j1 harian terlewat"
+      ]
+    },
+    {
+      "nama": "haid hari ke-31 tetap dihitung, hari sesudahnya tidak",
+      "sekarang": "2026-12-17T12:00:00+07:00",
+      "dari": "2026-12-16",
+      "sampai": "2026-12-17",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-11-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-11-16", "selesai": "2026-12-16", "dibuat_pada": "2026-11-16T01:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-16 07:00 j1 harian terlewat"
+      ]
+    },
+    {
+      "nama": "periode terbuka yang lupa ditutup tetap dihitung sampai hari ini",
+      "sekarang": "2026-12-16T09:00:00+07:00",
+      "dari": "2026-12-10",
+      "sampai": "2026-12-10",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-11-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-11-01", "selesai": null, "dibuat_pada": "2026-11-01T01:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-10 07:00 j1 harian terlewat"
+      ]
+    },
+    {
+      "nama": "periode dihapus lunak tidak dihitung",
+      "sekarang": "2026-12-16T12:00:00+07:00",
+      "dari": "2026-12-14",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-14", "selesai": null, "dibuat_pada": "2026-12-14T01:00:00Z", "dihapus": true}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-16 07:00 j1 mingguan terlewat"
+      ]
+    },
+    {
+      "nama": "tengah malam WIB: dicatat pukul 23.59 dihitung hari itu",
+      "sekarang": "2026-12-16T00:30:00+07:00",
+      "dari": "2026-12-15",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "22:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-15", "selesai": null, "dibuat_pada": "2026-12-15T16:59:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-15 22:00 j1 harian belum",
+        "2026-12-16 22:00 j1 harian belum"
+      ]
+    },
+    {
+      "nama": "tengah malam WIB: dicatat pukul 00.00 dihitung mulai hari berikutnya",
+      "sekarang": "2026-12-16T00:30:00+07:00",
+      "dari": "2026-12-15",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "22:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-15", "selesai": null, "dibuat_pada": "2026-12-15T17:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-16 22:00 j1 harian belum"
+      ]
+    },
+    {
+      "nama": "jadwal lama tanpa hari_minggu: tetap harian saat haid",
+      "sekarang": "2026-12-16T12:00:00+07:00",
+      "dari": "2026-12-01",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": null, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-14", "selesai": null, "dibuat_pada": "2026-12-14T01:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-14 07:00 j1 harian terlewat",
+        "2026-12-15 07:00 j1 harian terlewat",
+        "2026-12-16 07:00 j1 harian terlewat"
+      ]
+    },
+    {
+      "nama": "tanpa jadwal: tidak ada kejadian walau haid",
+      "sekarang": "2026-12-16T12:00:00+07:00",
+      "dari": "2026-12-01",
+      "sampai": "2026-12-16",
+      "jadwal": [],
+      "periode_haid": [
+        {"mulai": "2026-12-14", "selesai": null, "dibuat_pada": "2026-12-14T01:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": []
+    },
+    {
+      "nama": "jadwal mulai di tengah haid: hari sebelum jadwal mulai tidak dihitung",
+      "sekarang": "2026-12-16T12:00:00+07:00",
+      "dari": "2026-12-01",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-16", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-14", "selesai": null, "dibuat_pada": "2026-12-14T01:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-16 07:00 j1 harian terlewat"
+      ]
+    },
+    {
+      "nama": "ganti hari dan jam tidak mengubah riwayat",
+      "sekarang": "2026-12-21T20:00:00+07:00",
+      "dari": "2026-12-01",
+      "sampai": "2026-12-21",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": "2026-12-13", "dihapus": false},
+        {"id": "j2", "jam": "19:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 1, "tanggal_mulai": "2026-12-14", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [],
+      "log": [
+        {"jadwal_id": "j1", "tanggal": "2026-12-09", "status": "diminum"}
+      ],
+      "kejadian": [
+        "2026-12-02 07:00 j1 mingguan terlewat",
+        "2026-12-09 07:00 j1 mingguan diminum",
+        "2026-12-14 19:00 j2 mingguan terlewat",
+        "2026-12-21 19:00 j2 mingguan belum"
+      ]
+    },
+    {
+      "nama": "ganti jadwal di tengah haid: tiap hari tetap satu kejadian",
+      "sekarang": "2026-12-16T12:00:00+07:00",
+      "dari": "2026-12-12",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": "2026-12-13", "dihapus": false},
+        {"id": "j2", "jam": "19:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 1, "tanggal_mulai": "2026-12-14", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-12", "selesai": "2026-12-15", "dibuat_pada": "2026-12-12T01:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-12 07:00 j1 harian terlewat",
+        "2026-12-13 07:00 j1 harian terlewat",
+        "2026-12-14 19:00 j2 harian terlewat",
+        "2026-12-15 19:00 j2 harian terlewat"
+      ]
+    },
+    {
+      "nama": "jadwal dihapus tidak dihitung, juga saat haid",
+      "sekarang": "2026-12-16T12:00:00+07:00",
+      "dari": "2026-12-01",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": true}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-14", "selesai": null, "dibuat_pada": "2026-12-14T01:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": []
+    },
+    {
+      "nama": "tanggal sesudah hari ini tidak dihitung",
+      "sekarang": "2026-12-16T09:00:00+07:00",
+      "dari": "2026-12-16",
+      "sampai": "2026-12-20",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-14", "selesai": null, "dibuat_pada": "2026-12-14T01:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-16 07:00 j1 harian belum"
+      ]
+    },
+    {
+      "nama": "dua periode: yang lama selesai, yang baru dicatat mundur satu hari",
+      "sekarang": "2026-12-16T09:00:00+07:00",
+      "dari": "2026-12-01",
+      "sampai": "2026-12-16",
+      "jadwal": [
+        {"id": "j1", "jam": "07:00", "zona_waktu": "Asia/Jakarta", "hari_minggu": 3, "tanggal_mulai": "2026-12-01", "tanggal_selesai": null, "dihapus": false}
+      ],
+      "periode_haid": [
+        {"mulai": "2026-12-01", "selesai": "2026-12-03", "dibuat_pada": "2026-12-01T01:00:00Z", "dihapus": false},
+        {"mulai": "2026-12-14", "selesai": null, "dibuat_pada": "2026-12-15T03:00:00Z", "dihapus": false}
+      ],
+      "log": [],
+      "kejadian": [
+        "2026-12-01 07:00 j1 harian terlewat",
+        "2026-12-02 07:00 j1 harian terlewat",
+        "2026-12-03 07:00 j1 harian terlewat",
+        "2026-12-09 07:00 j1 mingguan terlewat",
+        "2026-12-15 07:00 j1 harian terlewat",
+        "2026-12-16 07:00 j1 harian belum"
+      ]
+    }
+  ]
+}

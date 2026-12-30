@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layar pembuka bawaan (Android 11 ke bawah): latar #FFF7F6 dan ikon
+     SIPUTRI di tengah. Android 12
+     ke atas memakai values-v31/styles.xml. Teks tidak bisa ditaruh di sini. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/latar_pembuka" />
+    <!-- Ukuran ditetapkan dalam dp agar sama di semua kepadatan layar;
+         gambar sumber 512 px di drawable-nodpi. -->
+    <item
+        android:width="144dp"
+        android:height="144dp"
+        android:gravity="center"
+        android:drawable="@drawable/ikon_pembuka" />
+</layer-list>
